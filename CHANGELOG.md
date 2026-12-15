@@ -5,6 +5,14 @@ What changed for someone using the app, newest first. The format follows
 [Semantic Versioning](https://semver.org/). The release workflow publishes each version's section
 as the notes of its GitHub Release.
 
+## [2.14.0] - 2026-12-15
+
+### Added
+
+- Sentences marked as sent by mistake can be marked as not sent again: select only sentences
+  already sent, and the button that marks them as sent turns into one that undoes it. They can then
+  be sent to the spreadsheet.
+
 ## [2.13.0] - 2026-11-14
 
 ### Added
