@@ -18,7 +18,7 @@ suspend fun Context.sendSelectionToSpreadsheet(scriptAddress: String, selectedIn
         Log.w(LOG_TAG, "${rows.size} rows of ${toSend.size} lines not sent: $sendFailure")
         return showToast(getString(R.string.spreadsheet_send_failed))
     }
-    sentenceStore.markSent(toSend.map { it.text }.toSet())
+    sentenceStore.setSent(toSend.map { it.text }.toSet(), isSent = true)
     showToast(sentLinesMessage(toSend.size, skippedCount = selectedIndices.size - toSend.size))
 }
 

@@ -20,29 +20,34 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun SentenceListTopBar(
+    sentences: List<CapturedSentence>,
     selection: MutableState<Set<Int>>,
     onOpenSettings: () -> Unit,
-    onMarkSentencesSent: (Set<Int>) -> Unit,
+    onToggleSentencesSent: (Set<Int>) -> Unit,
     onDeleteSentences: (Set<Int>) -> Unit,
 ) {
-    // Keyed on emptiness, so the leaving selection bar keeps its count while it fades
-    AnimatedContent(selection.value, contentKey = { it.isEmpty() }, transitionSpec = { quickCrossfade() }) { shown ->
-        if (shown.isEmpty()) return@AnimatedContent ScreenHeader(onOpenSettings)
-        SelectionBarOf(shown.size, selection, onMarkSentencesSent, onDeleteSentences)
+    val shownSelection = selection.value to areAllSent(sentences, selection.value)
+    // Keyed on emptiness, so the leaving selection bar keeps its count and icons while it fades
+    AnimatedContent(shownSelection, contentKey = { it.first.isEmpty() }, transitionSpec = { quickCrossfade() }) { shown ->
+        val (shownIndices, isAllSent) = shown
+        if (shownIndices.isEmpty()) return@AnimatedContent ScreenHeader(onOpenSettings)
+        SelectionBarOf(shownIndices.size, isAllSent, selection, onToggleSentencesSent, onDeleteSentences)
     }
 }
 
 @Composable
 private fun SelectionBarOf(
     selectedCount: Int,
+    isAllSent: Boolean,
     selection: MutableState<Set<Int>>,
-    onMarkSentencesSent: (Set<Int>) -> Unit,
+    onToggleSentencesSent: (Set<Int>) -> Unit,
     onDeleteSentences: (Set<Int>) -> Unit,
 ) {
     SelectionTopBar(
         selectedCount = selectedCount,
+        isAllSent = isAllSent,
         onClear = { selection.value = emptySet() },
-        onMarkSent = { onMarkSentencesSent(selection.value) },
+        onToggleSent = { onToggleSentencesSent(selection.value) },
         onDelete = { onDeleteSentences(selection.value) },
     )
 }

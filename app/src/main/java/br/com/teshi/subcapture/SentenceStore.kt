@@ -54,8 +54,8 @@ class SentenceStore(private val sentencesFile: File) {
         replaceWith(newestFirstSentences.value.toMutableList().also { it[index] = marked })
     }
 
-    fun markSent(texts: Set<String>) {
-        replaceWith(newestFirstSentences.value.map { if (it.text in texts) it.copy(isSentToSpreadsheet = true) else it })
+    fun setSent(texts: Set<String>, isSent: Boolean) {
+        replaceWith(newestFirstSentences.value.map { if (it.text in texts) it.copy(isSentToSpreadsheet = isSent) else it })
     }
 
     private fun replaceWith(updatedSentences: List<CapturedSentence>) {

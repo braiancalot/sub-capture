@@ -10,6 +10,14 @@ class SpreadsheetRowsTest {
         CapturedSentence(text, capturedAtMillis = 1000, markedWordIndices.toSet(), isSent)
 
     @Test
+    fun `a selection is all sent only when every selected line was sent`() {
+        val sentences = listOf(sentence("One", isSent = true), sentence("Two"), sentence("Three", isSent = true))
+        assertTrue(areAllSent(sentences, setOf(0, 2)))
+        assertFalse(areAllSent(sentences, setOf(0, 1)))
+        assertFalse(areAllSent(sentences, emptySet()))
+    }
+
+    @Test
     fun `an unsent line without a marked word is awaiting a word`() {
         assertTrue(isAwaitingWord(sentence("Bell!")))
     }

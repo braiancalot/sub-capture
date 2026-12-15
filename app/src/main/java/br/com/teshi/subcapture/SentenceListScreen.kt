@@ -34,7 +34,7 @@ fun SentenceListScreen(
     onToggleCapture: () -> Unit,
     onDeleteSentences: (Set<Int>) -> Unit,
     onRestoreSentence: (CapturedSentence) -> Unit,
-    onMarkSentencesSent: (Set<Int>) -> Unit,
+    onToggleSentencesSent: (Set<Int>) -> Unit,
     onToggleMarkedWord: (Int, Int) -> Unit,
     onSendSelection: (Set<Int>) -> Unit,
     onOpenSettings: () -> Unit,
@@ -55,7 +55,7 @@ fun SentenceListScreen(
         // The buttons float over the list: a Scaffold bottomBar cut the list in a straight line
         Box(Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
             Column(Modifier.fillMaxSize()) {
-                SentenceListTopBar(selection, onOpenSettings, onMarkSentencesSent, deleteSentences)
+                SentenceListTopBar(sentences, selection, onOpenSettings, onToggleSentencesSent, deleteSentences)
                 FilteredSentenceList(sentences, filterState, selection, isOverlayRunning, deleteWithUndo, onToggleMarkedWord)
             }
             UndoDeleteSnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).padding(bottom = ScreenFabClearance))

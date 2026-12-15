@@ -9,6 +9,9 @@ fun sentencesToSend(newestFirstSentences: List<CapturedSentence>, selectedIndice
     selectedIndices.sortedDescending().map { newestFirstSentences[it] }
         .filter { !it.isSentToSpreadsheet && it.markedWordIndices.isNotEmpty() }
 
+fun areAllSent(newestFirstSentences: List<CapturedSentence>, selectedIndices: Set<Int>): Boolean =
+    selectedIndices.isNotEmpty() && selectedIndices.all { newestFirstSentences.getOrNull(it)?.isSentToSpreadsheet == true }
+
 fun isAwaitingWord(sentence: CapturedSentence): Boolean =
     !sentence.isSentToSpreadsheet && sentence.markedWordIndices.isEmpty()
 

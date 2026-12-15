@@ -70,7 +70,9 @@ class MainActivity : ComponentActivity() {
             onToggleCapture = { if (isOverlayRunning) OverlayService.stop(this) else requestCapture() },
             onDeleteSentences = sentenceStore::removeAll,
             onRestoreSentence = sentenceStore::restore,
-            onMarkSentencesSent = { indices -> sentenceStore.markSent(indices.map { sentences[it].text }.toSet()) },
+            onToggleSentencesSent = { indices ->
+                sentenceStore.setSent(indices.map { sentences[it].text }.toSet(), !areAllSent(sentences, indices))
+            },
             onToggleMarkedWord = sentenceStore::toggleMarkedWord,
             onSendSelection = ::sendToSpreadsheet,
             onOpenSettings = { isShowingSettings.value = true },

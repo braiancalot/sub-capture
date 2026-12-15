@@ -134,13 +134,24 @@ class SentenceStoreTest {
     }
 
     @Test
-    fun `markSent flags the lines with those texts and persists it`() {
+    fun `setSent flags the lines with those texts and persists it`() {
         val sentenceStore = SentenceStore(sentencesFile)
         listOf("first", "second", "third").forEach { sentenceStore.prepend(it, capturedAtMillis = 1000) }
 
-        sentenceStore.markSent(setOf("first", "third"))
+        sentenceStore.setSent(setOf("first", "third"), isSent = true)
 
         val saved = SentenceStore(sentencesFile).sentences.value
         assertEquals(listOf(true, false, true), saved.map { it.isSentToSpreadsheet })
+    }
+
+    @Test
+    fun `setSent with false makes sent lines sendable again`() {
+        val sentenceStore = SentenceStore(sentencesFile)
+        listOf("first", "second").forEach { sentenceStore.prepend(it, capturedAtMillis = 1000) }
+        sentenceStore.setSent(setOf("first", "second"), isSent = true)
+
+        sentenceStore.setSent(setOf("first"), isSent = false)
+
+        assertEquals(listOf(true, false), sentenceStore.sentences.value.map { it.isSentToSpreadsheet })
     }
 }
