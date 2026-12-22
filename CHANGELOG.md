@@ -5,6 +5,13 @@ What changed for someone using the app, newest first. The format follows
 [Semantic Versioning](https://semver.org/). The release workflow publishes each version's section
 as the notes of its GitHub Release.
 
+## [2.14.1] - 2026-12-22
+
+### Fixed
+
+- Sentences marked as not sent stay selected, so they can be sent again right away without
+  selecting them a second time.
+
 ## [2.14.0] - 2026-12-15
 
 ### Added
