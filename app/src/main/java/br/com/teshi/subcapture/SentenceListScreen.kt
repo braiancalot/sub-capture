@@ -39,8 +39,7 @@ fun SentenceListScreen(
     onSendSelection: (Set<Int>) -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    // Keyed on the list: indices shift when a capture arrives, so a stale selection MUST be dropped
-    val selection = remember(sentences) { mutableStateOf(emptySet<Int>()) }
+    val selection = rememberSentenceSelection(sentences)
     BackHandler(enabled = selection.value.isNotEmpty()) { selection.value = emptySet() }
     val filterState = remember { SentenceFilterState() }
     val snackbarHostState = remember { SnackbarHostState() }
